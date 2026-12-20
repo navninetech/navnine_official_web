@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NAVNINE — A New Level of Elegance | Tech Solutions</title>
+  <link rel="icon" type="image/png" href="Navnine (official logo).png" />
+
+  <!-- Google Fonts: Cinzel & Cormorant Garamond (Luxury Serif) + Plus Jakarta Sans (Clean Modern) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: {
+              50: '#FDFBF7',
+              100: '#FAF6F0',
+              200: '#F5EFE6',
+              300: '#E6DCC8',
+              400: '#D4C3A3',
+            },
+            obsidian: {
+              DEFAULT: '#1A1A1A',
+              light: '#2C2A27',
+              muted: '#5C574F',
+            },
+            gold: {
+              light: '#DFC176',
+              DEFAULT: '#C9A84C',
+              rich: '#B8860B',
+              dark: '#9A7B2C',
+            }
+          },
+          fontFamily: {
+            display: ['Cinzel', 'serif'],
+            serif: ['Cormorant Garamond', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-cream: #FAF6F0;
+      --bg-cream-alt: #F5EFE6;
+      --text-obsidian: #1A1A1A;
+      --gold-primary: #B8860B;
+      --gold-soft: #C9A84C;
+      --gold-deep: #9A7B2C;
+      --border-warm: #E6DCC8;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-obsidian);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle linen/paper grain overlay matching luxury stationery */
+    .luxury-grain {
+      background-image:
+        radial-gradient(rgba(184, 134, 11, 0.04) 1px, transparent 0),
+        radial-gradient(rgba(26, 26, 26, 0.02) 1px, transparent 0);
+      background-size: 40px 40px;
+      background-position: 0 0, 20px 20px;
+    }
+
+    /* Gold foil text gradient */
+    .text-gold-foil {
+      background: linear-gradient(125deg, #9A7B2C 0%, #DFC176 35%, #B8860B 65%, #8A6A1C 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: goldShimmer 7s ease-in-out infinite;
+    }
+
+    @keyframes goldShimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    /* Floating subtle sheen for hero emblem */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    /* Sun ray slow rotation */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spinSlow 40s linear infinite;
+    }
+
+    /* Page load hero reveals */
+    .hero-fade {
+      opacity: 0;
+      transform: translateY(22px);
+      animation: heroReveal 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .hero-delay-1 { animation-delay: 0.15s; }
+    .hero-delay-2 { animation-delay: 0.32s; }
+    .hero-delay-3 { animation-delay: 0.48s; }
+    .hero-delay-4 { animation-delay: 0.65s; }
+
+    @keyframes heroReveal {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Scroll reveal animations via IntersectionObserver */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal.visible {
+      animation: revealIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes revealIn {
+      from {
+        opacity: 0;
+        transform: translateY(28px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* Luxury card hover lift + subtle gold glow */
+    .luxury-card {
+      background: #FDFBF7;
+      border: 1px solid #E6DCC8;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.45s ease,
+                  box-shadow 0.45s ease;
+    }
+    .luxury-card:hover {
+      transform: translateY(-6px);
+      border-color: #C9A84C;
+      box-shadow: 0 22px 45px -18px rgba(154, 123, 44, 0.22),
+                  0 8px 20px -12px rgba(26, 26, 26, 0.08);
+    }
+
+    /* Gold shimmer accent line */
+    .gold-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #C9A84C 50%, transparent);
+    }
+
+    /* Frosted glass navbar on scroll */
+    .nav-scrolled {
+      background: rgba(250, 246, 240, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(230, 220, 200, 0.9);
+      box-shadow: 0 6px 28px -18px rgba(26, 26, 26, 0.15);
+    }
+
+    /* Portfolio filter tab active state */
+    .filter-tab {
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    .filter-tab::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -4px;
+      width: 0;
+      height: 1.5px;
+      background: #B8860B;
+      transform: translateX(-50%);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .filter-tab.active {
+      color: #1A1A1A;
+    }
+    .filter-tab.active::after,
+    .filter-tab:hover::after {
+      width: 100%;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF6F0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D4C3A3;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B8860B;
+    }
+
+    html {
+      scroll-padding-top: 5rem;
+    }
+
+    .hero-logo {
+      width: clamp(12rem, 36vw, 20rem);
+      height: auto;
+      aspect-ratio: 1;
+    }
+
+    .hero-sunburst {
+      width: min(85vw, 680px);
+      height: auto;
+    }
+
+    @media (max-width: 1023px) {
+      #navbar > div:first-child {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+
+      #menuBtn {
+        min-width: 44px;
+        min-height: 44px;
+      }
+    }
+
+    @media (max-width: 639px) {
+      section:not(#hero) {
+        padding: 4.5rem 1rem;
+      }
+
+      #navbar {
+        padding-top: max(1rem, env(safe-area-inset-top));
+      }
+
+      #navbar > div:first-child {
+        gap: 0.5rem;
+      }
+
+      .brand-logo {
+        gap: 0.5rem;
+      }
+
+      .brand-logo img {
+        width: 2.75rem;
+        height: 2.75rem;
+      }
+
+      .brand-name {
+        font-size: 1rem;
+        letter-spacing: 0.16em;
+      }
+
+      .brand-tagline {
+        font-size: 7px;
+        letter-spacing: 0.12em;
+      }
+
+      #mobileMenu {
+        margin-top: 0.5rem;
+      }
+
+      .hero-wordmark {
+        font-size: clamp(1.65rem, 8vw, 2.5rem);
+        letter-spacing: 0.16em;
+        padding-left: 0.16em;
+      }
+
+      .hero-actions a {
+        max-width: 22rem;
+      }
+
+      #quote form {
+        padding: 1.25rem;
+      }
+
+      footer nav {
+        column-gap: 1rem;
+        row-gap: 0.75rem;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .hero-wordmark {
+        font-size: 1.55rem;
+        letter-spacing: 0.12em;
+        padding-left: 0.12em;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto !important;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="luxury-grain selection:bg-gold/25 selection:text-obsidian">
+
+  <!-- =========================
+       1. NAVIGATION BAR
+  ========================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between">
+      <!-- Brand Logo / Wordmark -->
+      <a href="#hero" class="brand-logo flex items-center gap-3 group" aria-label="Navnine Tech Solutions Home">
+        <img src="Navnine (official logo).png" alt="Navnine" class="w-12 h-12 md:w-14 md:h-14 object-contain transition-transform duration-500 group-hover:scale-105" />
+        <div class="flex flex-col leading-none">
+          <span class="brand-name font-display text-lg md:text-xl tracking-[0.26em] text-obsidian font-medium">NAVNINE</span>
+          <span class="brand-tagline text-[9px] tracking-[0.3em] uppercase text-gold-dark mt-1 whitespace-nowrap">A New Level of Elegance</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden lg:flex items-center gap-5 xl:gap-9 text-xs uppercase tracking-[0.22em] text-obsidian-muted font-medium">
+        <a href="#about" class="hover:text-gold-rich transition-colors duration-300">About</a>
+        <a href="#services" class="hover:text-gold-rich transition-colors duration-300">Services</a>
+        <a href="#work" class="hover:text-gold-rich transition-colors duration-300">Work</a>
+        <a href="#process" class="hover:text-gold-rich transition-colors duration-300">Process</a>
+        <a href="#quote" class="ml-2 px-6 py-2.5 rounded-full border border-obsidian text-obsidian hover:bg-obsidian hover:text-cream-50 transition-all duration-300 tracking-[0.18em]">
+          Request a Quote
+        </a>
+      </nav>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="menuBtn" class="lg:hidden p-2 text-obsidian focus:outline-none" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5h16.5M3.75 12h16.5M7.5 16.5h12.75" />
+        </svg>
+        <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobileMenu" class="lg:hidden hidden bg-cream-100/95 backdrop-blur-lg border-b border-cream-300 px-6 pt-6 pb-8 mt-3 shadow-lg">
+      <div class="flex flex-col space-y-5 text-xs uppercase tracking-[0.24em] text-obsidian font-medium text-center">
+        <a href="#about" class="mobile-link py-1 hover:text-gold-rich transition-colors">About</a>
+        <a href="#services" class="mobile-link py-1 hover:text-gold-rich transition-colors">Services</a>
+        <a href="#work" class="mobile-link py-1 hover:text-gold-rich transition-colors">Work</a>
+        <a href="#process" class="mobile-link py-1 hover:text-gold-rich transition-colors">Process</a>
+        <a href="#quote" class="mobile-link mt-2 inline-block px-6 py-3 rounded-full bg-obsidian text-cream-50 hover:bg-gold-rich transition-colors">
+          Request a Quote
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================
+       2. HERO SECTION
+  ========================== -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center pt-28 pb-20 px-6 overflow-hidden">
+    <!-- Subtle Ambient Radial Gold Glow -->
+    <div class="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] md:w-[760px] md:h-[760px] rounded-full bg-[radial-gradient(circle,rgba(201,168,76,0.14)_0%,rgba(250,246,240,0)_68%)]"></div>
+
+    <!-- Subtle Rotating Decorative Sunburst behind hero -->
+    <div class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.07] animate-spin-slow">
+      <svg class="hero-sunburst" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="#B8860B" stroke-width="0.4">
+          <circle cx="100" cy="100" r="68"/>
+          <circle cx="100" cy="100" r="88" stroke-dasharray="2 6"/>
+          <line x1="100" y1="0" x2="100" y2="200"/>
+          <line x1="0" y1="100" x2="200" y2="100"/>
+          <line x1="29" y1="29" x2="171" y2="171"/>
+          <line x1="171" y1="29" x2="29" y2="171"/>
+        </g>
+      </svg>
+    </div>
+
+    <div id="heroParallax" class="relative z-10 max-w-4xl mx-auto text-center">
+      <!-- Official Navnine logo -->
+      <div class="hero-fade hero-delay-1 mb-6 flex justify-center">
+        <div class="animate-float-slow">
+          <img src="Navnine (official logo).png" alt="Navnine: A New Level of Elegance" class="hero-logo object-contain drop-shadow-[0_10px_25px_rgba(184,134,11,0.18)]" />
+        </div>
+      </div>
+
+      <!-- Brand Wordmark -->
+      <p class="hero-wordmark hero-fade hero-delay-2 font-display text-4xl sm:text-5xl md:text-7xl tracking-[0.28em] text-obsidian font-medium pl-[0.28em]">
+        NAVNINE
+      </p>
+
+      <!-- Sun Emblem Gold Divider -->
+      <div class="hero-fade hero-delay-2 flex items-center justify-center gap-4 my-6 max-w-md mx-auto">
+        <div class="h-px flex-1 bg-gradient-to-r from-transparent to-gold"></div>
+        <svg class="w-7 h-7 text-gold-rich shrink-0" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="18" cy="18" r="5.5" fill="#B8860B"/>
+          <g stroke="#B8860B" stroke-width="1.3" stroke-linecap="round">
+            <line x1="18" y1="3" x2="18" y2="8.5"/>
+            <line x1="18" y1="27.5" x2="18" y2="33"/>
+            <line x1="3" y1="18" x2="8.5" y2="18"/>
+            <line x1="27.5" y1="18" x2="33" y2="18"/>
+            <line x1="7.4" y1="7.4" x2="11.3" y2="11.3"/>
+            <line x1="24.7" y1="24.7" x2="28.6" y2="28.6"/>
+            <line x1="28.6" y1="7.4" x2="24.7" y2="11.3"/>
+            <line x1="11.3" y1="24.7" x2="7.4" y2="28.6"/>
+          </g>
+        </svg>
+        <div class="h-px flex-1 bg-gradient-to-l from-transparent to-gold"></div>
+      </div>
+
+      <!-- Main Tagline Headline -->
+      <h1 class="hero-fade hero-delay-3 font-serif italic text-3xl sm:text-4xl md:text-5xl text-gold-foil font-medium tracking-wide">
+        A New Level of Elegance
+      </h1>
+
+      <!-- Subheadline -->
+      <p class="hero-fade hero-delay-3 mt-6 max-w-2xl mx-auto text-obsidian-muted text-sm sm:text-base md:text-[17px] leading-relaxed font-light">
+        <span class="font-medium text-obsidian">Navnine Tech Solutions</span> crafts bespoke, high-converting websites and digital experiences for ambitious businesses and visionary individuals.
+      </p>
+
+      <!-- Hero CTAs -->
+      <div class="hero-actions hero-fade hero-delay-4 mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#quote" class="w-full sm:w-auto px-9 py-4 rounded-full bg-obsidian text-cream-50 text-xs uppercase tracking-[0.22em] font-medium hover:bg-gold-rich transition-all duration-300 shadow-[0_14px_30px_-10px_rgba(26,26,26,0.35)] hover:shadow-[0_16px_32px_-10px_rgba(184,134,11,0.45)]">
+          Request a Quote
+        </a>
+        <a href="#work" class="w-full sm:w-auto px-9 py-4 rounded-full border border-cream-400 bg-cream-50/70 text-obsidian text-xs uppercase tracking-[0.22em] font-medium hover:border-gold-rich hover:text-gold-rich transition-all duration-300">
+          View Our Work
+        </a>
+      </div>
+
+      <!-- Scroll Hint -->
+      <div class="hero-fade hero-delay-4 mt-16 flex flex-col items-center gap-2 text-obsidian-muted/70">
+        <span class="text-[10px] uppercase tracking-[0.3em]">Scroll to Explore</span>
+        <div class="w-px h-10 bg-gradient-to-b from-gold to-transparent"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       3. ABOUT / PHILOSOPHY
+  ========================== -->
+  <section id="about" class="py-24 md:py-32 px-6 bg-cream-200/70 border-y border-cream-300/70 relative">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid md:grid-cols-12 gap-12 md:gap-16 items-center">
+        <!-- Left Label & Heading -->
+        <div class="md:col-span-5 reveal">
+          <p class="text-[11px] uppercase tracking-[0.3em] text-gold-dark font-medium mb-4">Our Philosophy</p>
+          <h2 class="font-display text-3xl sm:text-4xl text-obsidian leading-tight tracking-wide">
+            Where Precision Engineering Meets <span class="font-serif italic text-gold-rich normal-case font-medium">Timeless Design</span>
+          </h2>
+          <div class="w-16 h-px bg-gold mt-7"></div>
+        </div>
+
+        <!-- Right Copy -->
+        <div class="md:col-span-7 reveal reveal-delay-1 space-y-5 text-obsidian-muted text-sm sm:text-base leading-relaxed font-light">
+          <p>
+            Your website is often the very first conversation a client has with your brand. At <strong class="font-medium text-obsidian">Navnine Tech Solutions</strong>, we believe that first impression should feel effortless, refined, and unmistakably yours.
+          </p>
+          <p>
+            We partner with growing businesses, founders, and creators to build digital platforms from the ground up—blending editorial aesthetics, clean maintainable code, lightning-fast performance, and conversion-focused strategy. No cluttered templates. Just tailored craft built to elevate your presence.
+          </p>
+        </div>
+      </div>
+
+      <!-- Highlight Strip -->
+      <div class="mt-20 pt-12 border-t border-cream-300 grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+        <div class="reveal reveal-delay-1">
+          <p class="font-display text-lg sm:text-xl text-obsidian tracking-wider">Bespoke Design</p>
+          <p class="text-xs text-obsidian-muted mt-2 font-light">Tailored uniquely to your brand identity</p>
+        </div>
+        <div class="reveal reveal-delay-2">
+          <p class="font-display text-lg sm:text-xl text-obsidian tracking-wider">Mobile-First</p>
+          <p class="text-xs text-obsidian-muted mt-2 font-light">Flawless experience on every screen</p>
+        </div>
+        <div class="reveal reveal-delay-3">
+          <p class="font-display text-lg sm:text-xl text-obsidian tracking-wider">Speed Optimized</p>
+          <p class="text-xs text-obsidian-muted mt-2 font-light">Clean architecture built for fast loads</p>
+        </div>
+        <div class="reveal reveal-delay-4">
+          <p class="font-display text-lg sm:text-xl text-obsidian tracking-wider">Ongoing Support</p>
+          <p class="text-xs text-obsidian-muted mt-2 font-light">Dedicated care long after launch day</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       4. SERVICES SECTION
+  ========================== -->
+  <section id="services" class="py-24 md:py-32 px-6">
+    <div class="max-w-7xl mx-auto">
+      <!-- Section Header -->
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <p class="text-[11px] uppercase tracking-[0.3em] text-gold-dark font-medium mb-3">What We Offer</p>
+        <h2 class="font-display text-3xl sm:text-4xl md:text-5xl text-obsidian tracking-wide">Signature Services</h2>
+        <div class="flex items-center justify-center gap-3 my-5">
+          <span class="h-px w-12 bg-gold/60"></span>
+          <span class="w-1.5 h-1.5 rotate-45 bg-gold"></span>
+          <span class="h-px w-12 bg-gold/60"></span>
+        </div>
+        <p class="text-sm sm:text-base text-obsidian-muted font-light leading-relaxed">
+          From bespoke brand showcases to full-scale commerce and ongoing optimization, every solution is crafted to perform beautifully.
+        </p>
+      </div>
+
+      <!-- 5-Card Grid (3 top / 2 centered feel on lg via flex/grid) -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+        <!-- Service 1 -->
+        <article class="luxury-card rounded-2xl p-8 md:p-9 reveal reveal-delay-1">
+          <div class="w-12 h-12 rounded-xl bg-cream-200 border border-cream-300 flex items-center justify-center text-gold-rich mb-6">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-xl text-obsidian tracking-wide mb-3">Custom Business Websites</h3>
+          <p class="text-sm text-obsidian-muted leading-relaxed font-light">
+            Tailor-made, editorial-grade websites designed for businesses and personal brands that demand authority, clarity, and timeless polish.
+          </p>
+        </article>
+
+        <!-- Service 2 -->
+        <article class="luxury-card rounded-2xl p-8 md:p-9 reveal reveal-delay-2">
+          <div class="w-12 h-12 rounded-xl bg-cream-200 border border-cream-300 flex items-center justify-center text-gold-rich mb-6">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-xl text-obsidian tracking-wide mb-3">E-Commerce Solutions</h3>
+          <p class="text-sm text-obsidian-muted leading-relaxed font-light">
+            Refined online storefronts with seamless browsing, intuitive product discovery, and smooth checkout experiences built to maximize sales.
+          </p>
+        </article>
+
+        <!-- Service 3 -->
+        <article class="luxury-card rounded-2xl p-8 md:p-9 reveal reveal-delay-3">
+          <div class="w-12 h-12 rounded-xl bg-cream-200 border border-cream-300 flex items-center justify-center text-gold-rich mb-6">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-xl text-obsidian tracking-wide mb-3">High-Converting Landing Pages</h3>
+          <p class="text-sm text-obsidian-muted leading-relaxed font-light">
+            Laser-focused campaign and launch pages combining persuasive visual hierarchy, fast load speeds, and clear calls to action.
+          </p>
+        </article>
+
+        <!-- Service 4 -->
+        <article class="luxury-card rounded-2xl p-8 md:p-9 reveal reveal-delay-1 lg:col-start-1">
+          <div class="w-12 h-12 rounded-xl bg-cream-200 border border-cream-300 flex items-center justify-center text-gold-rich mb-6">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-xl text-obsidian tracking-wide mb-3">SEO & Performance Optimization</h3>
+          <p class="text-sm text-obsidian-muted leading-relaxed font-light">
+            Technical SEO foundations, semantic structure, Core Web Vitals tuning, and speed enhancements that help your brand rank higher.
+          </p>
+        </article>
+
+        <!-- Service 5 -->
+        <article class="luxury-card rounded-2xl p-8 md:p-9 reveal reveal-delay-2">
+          <div class="w-12 h-12 rounded-xl bg-cream-200 border border-cream-300 flex items-center justify-center text-gold-rich mb-6">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-xl text-obsidian tracking-wide mb-3">Ongoing Maintenance & Support</h3>
+          <p class="text-sm text-obsidian-muted leading-relaxed font-light">
+            Proactive updates, security monitoring, content refinements, and reliable technical care so your website stays sharp year-round.
+          </p>
+        </article>
+
+        <!-- Subtle Callout Card -->
+        <article class="rounded-2xl p-8 md:p-9 bg-obsidian text-cream-50 flex flex-col justify-between border border-gold/30 reveal reveal-delay-3">
+          <div>
+            <p class="text-[10px] uppercase tracking-[0.28em] text-gold-light mb-3">Tailored Scope</p>
+            <h3 class="font-display text-xl tracking-wide mb-3">Need Something Custom?</h3>
+            <p class="text-sm text-cream-300/90 leading-relaxed font-light">
+              Every brand has unique goals. Tell us what you're envisioning and we'll craft a bespoke proposal around your exact requirements.
+            </p>
+          </div>
+          <a href="#quote" class="mt-8 inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-gold-light hover:text-white transition-colors">
+            Request a Quote
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"/>
+            </svg>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Subtle Gold Sun-Ray Divider -->
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="gold-line"></div>
+  </div>
+
+  <!-- =========================
+       5. SELECTED WORK / PORTFOLIO
+  ========================== -->
+  <section id="work" class="py-24 md:py-32 px-6 bg-cream-200/50">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-14 reveal">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.3em] text-gold-dark font-medium mb-3">Selected Work</p>
+          <h2 class="font-display text-3xl sm:text-4xl md:text-5xl text-obsidian tracking-wide">Featured Showcase</h2>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="flex flex-wrap gap-6 text-xs uppercase tracking-[0.2em] text-obsidian-muted font-medium">
+          <button class="filter-tab active" data-filter="all">All</button>
+          <button class="filter-tab" data-filter="web-apps">Web Apps</button>
+          <button class="filter-tab" data-filter="ecommerce">E-Commerce</button>
+          <button class="filter-tab" data-filter="landing-pages">Landing Pages</button>
+        </div>
+      </div>
+
+      <!-- Portfolio Grid -->
+      <div class="grid md:grid-cols-2 gap-8" id="portfolioGrid">
+        <!-- Featured REAL Project: F2 Events -->
+        <article class="portfolio-item luxury-card rounded-2xl overflow-hidden group reveal" data-category="web-apps">
+          <div class="relative h-64 sm:h-72 bg-obsidian overflow-hidden flex items-center justify-center p-8">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(201,168,76,0.28),transparent_55%)]"></div>
+            <div class="absolute inset-0 bg-[linear-gradient(135deg,rgba(26,26,26,0.95),rgba(44,42,39,0.88))]"></div>
+            <div class="relative z-10 text-center transition-transform duration-700 group-hover:scale-105">
+              <span class="inline-block text-[10px] uppercase tracking-[0.32em] text-gold-light border border-gold/40 px-3 py-1 rounded-full mb-4">Featured Project</span>
+              <h3 class="font-display text-3xl sm:text-4xl text-cream-50 tracking-[0.16em]">F2 EVENTS</h3>
+              <p class="font-serif italic text-cream-300 text-lg mt-2">Event Management &amp; Showcase Platform</p>
+            </div>
+          </div>
+          <div class="p-8">
+            <div class="flex items-center justify-between gap-4 mb-3">
+              <span class="text-[10px] uppercase tracking-[0.25em] text-gold-dark font-medium">Web Application</span>
+              <span class="text-[10px] uppercase tracking-[0.2em] px-2.5 py-1 rounded-full bg-cream-200 text-obsidian border border-cream-300">Live Repo</span>
+            </div>
+            <h4 class="font-display text-xl text-obsidian tracking-wide mb-2">F2 Events</h4>
+            <p class="text-sm text-obsidian-muted font-light leading-relaxed mb-6">
+              A sleek, responsive event management and showcase web platform built to present experiences clearly and streamline client discovery.
+            </p>
+            <a href="https://github.com/Bhargav214/f2events" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-obsidian font-medium hover:text-gold-rich transition-colors">
+              View on GitHub
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/>
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Sample Concept 1: Luxury E-Commerce -->
+        <article class="portfolio-item luxury-card rounded-2xl overflow-hidden group reveal reveal-delay-1" data-category="ecommerce">
+          <div class="relative h-64 sm:h-72 bg-[#EDE4D4] overflow-hidden flex items-center justify-center p-8">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(184,134,11,0.18),transparent_60%)]"></div>
+            <div class="relative z-10 text-center transition-transform duration-700 group-hover:scale-105">
+              <span class="inline-block text-[10px] uppercase tracking-[0.32em] text-obsidian-muted border border-cream-400 px-3 py-1 rounded-full mb-4 bg-cream-50/70">Concept Showcase</span>
+              <h3 class="font-display text-3xl sm:text-4xl text-obsidian tracking-[0.2em]">AURELIA</h3>
+              <p class="font-serif italic text-obsidian-muted text-lg mt-2">Boutique Fashion &amp; Lifestyle Store</p>
+            </div>
+          </div>
+          <div class="p-8">
+            <div class="flex items-center justify-between gap-4 mb-3">
+              <span class="text-[10px] uppercase tracking-[0.25em] text-gold-dark font-medium">E-Commerce</span>
+              <span class="text-[10px] uppercase tracking-[0.2em] px-2.5 py-1 rounded-full bg-cream-200 text-obsidian-muted border border-cream-300">Demo Concept</span>
+            </div>
+            <h4 class="font-display text-xl text-obsidian tracking-wide mb-2">Aurelia Maison Store</h4>
+            <p class="text-sm text-obsidian-muted font-light leading-relaxed mb-6">
+              An editorial luxury e-commerce concept featuring serene product storytelling, curated collections, and a frictionless checkout flow.
+            </p>
+            <a href="#quote" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-obsidian font-medium hover:text-gold-rich transition-colors">
+              Inquire About Similar
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"/>
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Sample Concept 2: Architecture / Interior Studio -->
+        <article class="portfolio-item luxury-card rounded-2xl overflow-hidden group reveal" data-category="web-apps">
+          <div class="relative h-64 sm:h-72 bg-[#23211E] overflow-hidden flex items-center justify-center p-8">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(201,168,76,0.16),transparent_62%)]"></div>
+            <div class="relative z-10 text-center transition-transform duration-700 group-hover:scale-105">
+              <span class="inline-block text-[10px] uppercase tracking-[0.32em] text-gold-light border border-gold/30 px-3 py-1 rounded-full mb-4">Concept Showcase</span>
+              <h3 class="font-display text-3xl sm:text-4xl text-cream-50 tracking-[0.2em]">KALA STUDIO</h3>
+              <p class="font-serif italic text-cream-300 text-lg mt-2">Architecture &amp; Interior Portfolio</p>
+            </div>
+          </div>
+          <div class="p-8">
+            <div class="flex items-center justify-between gap-4 mb-3">
+              <span class="text-[10px] uppercase tracking-[0.25em] text-gold-dark font-medium">Web Design</span>
+              <span class="text-[10px] uppercase tracking-[0.2em] px-2.5 py-1 rounded-full bg-cream-200 text-obsidian-muted border border-cream-300">Demo Concept</span>
+            </div>
+            <h4 class="font-display text-xl text-obsidian tracking-wide mb-2">Kala Architecture Studio</h4>
+            <p class="text-sm text-obsidian-muted font-light leading-relaxed mb-6">
+              A minimalist portfolio concept built for architects and interior designers to let spatial photography and typography breathe.
+            </p>
+            <a href="#quote" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-obsidian font-medium hover:text-gold-rich transition-colors">
+              Inquire About Similar
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"/>
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Sample Concept 3: SaaS Product Launch Landing Page -->
+        <article class="portfolio-item luxury-card rounded-2xl overflow-hidden group reveal reveal-delay-1" data-category="landing-pages">
+          <div class="relative h-64 sm:h-72 bg-[#F2EBE0] overflow-hidden flex items-center justify-center p-8">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(184,134,11,0.16),transparent_60%)]"></div>
+            <div class="relative z-10 text-center transition-transform duration-700 group-hover:scale-105">
+              <span class="inline-block text-[10px] uppercase tracking-[0.32em] text-obsidian-muted border border-cream-400 px-3 py-1 rounded-full mb-4 bg-cream-50/70">Concept Showcase</span>
+              <h3 class="font-display text-3xl sm:text-4xl text-obsidian tracking-[0.2em]">VERDANT AI</h3>
+              <p class="font-serif italic text-obsidian-muted text-lg mt-2">SaaS Product Launch Landing Page</p>
+            </div>
+          </div>
+          <div class="p-8">
+            <div class="flex items-center justify-between gap-4 mb-3">
+              <span class="text-[10px] uppercase tracking-[0.25em] text-gold-dark font-medium">Landing Page</span>
+              <span class="text-[10px] uppercase tracking-[0.2em] px-2.5 py-1 rounded-full bg-cream-200 text-obsidian-muted border border-cream-300">Demo Concept</span>
+            </div>
+            <h4 class="font-display text-xl text-obsidian tracking-wide mb-2">Verdant Launch Page</h4>
+            <p class="text-sm text-obsidian-muted font-light leading-relaxed mb-6">
+              A sharp, conversion-oriented landing page concept crafted for product launches, waitlists, and modern software brands.
+            </p>
+            <a href="#quote" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-obsidian font-medium hover:text-gold-rich transition-colors">
+              Inquire About Similar
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"/>
+              </svg>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       6. OUR PROCESS SECTION
+  ========================== -->
+  <section id="process" class="py-24 md:py-32 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-20 reveal">
+        <p class="text-[11px] uppercase tracking-[0.3em] text-gold-dark font-medium mb-3">How We Work</p>
+        <h2 class="font-display text-3xl sm:text-4xl md:text-5xl text-obsidian tracking-wide">Our Process</h2>
+        <div class="flex items-center justify-center gap-3 my-5">
+          <span class="h-px w-12 bg-gold/60"></span>
+          <span class="w-1.5 h-1.5 rotate-45 bg-gold"></span>
+          <span class="h-px w-12 bg-gold/60"></span>
+        </div>
+      </div>
+
+      <div class="relative grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+        <!-- Horizontal connecting gold line (desktop) -->
+        <div class="hidden lg:block absolute top-7 left-[12%] right-[12%] h-px bg-gradient-to-r from-cream-300 via-gold to-cream-300"></div>
+
+        <!-- Step 01 -->
+        <div class="relative text-center reveal reveal-delay-1">
+          <div class="w-14 h-14 mx-auto rounded-full bg-cream-50 border border-gold flex items-center justify-center font-display text-gold-rich text-lg tracking-wider mb-6 relative z-10 shadow-sm">
+            01
+          </div>
+          <h3 class="font-display text-lg text-obsidian tracking-wide mb-2">Discovery</h3>
+          <p class="text-sm text-obsidian-muted font-light leading-relaxed max-w-xs mx-auto">
+            We understand your brand, audience, goals, and aesthetic vision to shape the right digital blueprint.
+          </p>
+        </div>
+
+        <!-- Step 02 -->
+        <div class="relative text-center reveal reveal-delay-2">
+          <div class="w-14 h-14 mx-auto rounded-full bg-cream-50 border border-gold flex items-center justify-center font-display text-gold-rich text-lg tracking-wider mb-6 relative z-10 shadow-sm">
+            02
+          </div>
+          <h3 class="font-display text-lg text-obsidian tracking-wide mb-2">Design</h3>
+          <p class="text-sm text-obsidian-muted font-light leading-relaxed max-w-xs mx-auto">
+            Refined typography, balanced layouts, and thoughtful interactions tailored to look iconic on every device.
+          </p>
+        </div>
+
+        <!-- Step 03 -->
+        <div class="relative text-center reveal reveal-delay-3">
+          <div class="w-14 h-14 mx-auto rounded-full bg-cream-50 border border-gold flex items-center justify-center font-display text-gold-rich text-lg tracking-wider mb-6 relative z-10 shadow-sm">
+            03
+          </div>
+          <h3 class="font-display text-lg text-obsidian tracking-wide mb-2">Development</h3>
+          <p class="text-sm text-obsidian-muted font-light leading-relaxed max-w-xs mx-auto">
+            Clean, scalable code engineered for speed, SEO readiness, smooth animations, and effortless usability.
+          </p>
+        </div>
+
+        <!-- Step 04 -->
+        <div class="relative text-center reveal reveal-delay-4">
+          <div class="w-14 h-14 mx-auto rounded-full bg-cream-50 border border-gold flex items-center justify-center font-display text-gold-rich text-lg tracking-wider mb-6 relative z-10 shadow-sm">
+            04
+          </div>
+          <h3 class="font-display text-lg text-obsidian tracking-wide mb-2">Launch &amp; Support</h3>
+          <p class="text-sm text-obsidian-muted font-light leading-relaxed max-w-xs mx-auto">
+            Thorough quality checks, smooth deployment, and ongoing maintenance so your site continues to excel.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       7. REQUEST A QUOTE / CONTACT
+  ========================== -->
+  <section id="quote" class="py-24 md:py-32 px-6 bg-cream-200/75 border-t border-cream-300">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <!-- Left contact column -->
+        <div class="lg:col-span-5 reveal">
+          <p class="text-[11px] uppercase tracking-[0.3em] text-gold-dark font-medium mb-3">Start a Conversation</p>
+          <h2 class="font-display text-3xl sm:text-4xl text-obsidian tracking-wide leading-tight">
+            Request a <span class="font-serif italic text-gold-rich normal-case font-medium">Custom Quote</span>
+          </h2>
+          <p class="mt-5 text-sm sm:text-base text-obsidian-muted font-light leading-relaxed">
+            Every project we take on is tailored to your scope and ambitions. Share a few details about what you're building, and we'll get back to you with a personalized proposal.
+          </p>
+
+          <!-- Contact details -->
+          <div class="mt-10 space-y-6 pt-8 border-t border-cream-300">
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.26em] text-gold-dark font-medium mb-1">Email</p>
+              <a href="mailto:navninetech@gmail.com" class="text-sm text-obsidian font-light hover:text-gold-rich transition-colors">navninetech@gmail.com</a>
+            </div>
+
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.26em] text-gold-dark font-medium mb-1">Phone / WhatsApp</p>
+              <a href="https://wa.me/918618252933" target="_blank" rel="noopener noreferrer" class="text-sm text-obsidian font-light hover:text-gold-rich transition-colors">+91 86182 52933</a>
+            </div>
+
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.26em] text-gold-dark font-medium mb-1">Location</p>
+              <p class="text-sm text-obsidian font-light">Bengaluru, India</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Quote Form -->
+        <div class="lg:col-span-7 reveal reveal-delay-1">
+          <form id="quoteForm" class="bg-cream-50 border border-cream-300 rounded-2xl p-8 sm:p-10 shadow-[0_20px_50px_-28px_rgba(26,26,26,0.16)] space-y-6">
+            <div class="grid sm:grid-cols-2 gap-6">
+              <div>
+                <label for="name" class="block text-[10px] uppercase tracking-[0.24em] text-obsidian-muted font-medium mb-2">Full Name *</label>
+                <input id="name" name="name" type="text" required placeholder="Your name"
+                  class="w-full px-4 py-3.5 rounded-xl bg-cream-100 border border-cream-300 text-sm text-obsidian placeholder:text-obsidian-muted/50 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold/40 transition-colors" />
+              </div>
+              <div>
+                <label for="email" class="block text-[10px] uppercase tracking-[0.24em] text-obsidian-muted font-medium mb-2">Email Address *</label>
+                <input id="email" name="email" type="email" required placeholder="you@example.com"
+                  class="w-full px-4 py-3.5 rounded-xl bg-cream-100 border border-cream-300 text-sm text-obsidian placeholder:text-obsidian-muted/50 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold/40 transition-colors" />
+              </div>
+            </div>
+
+            <div>
+              <label for="projectType" class="block text-[10px] uppercase tracking-[0.24em] text-obsidian-muted font-medium mb-2">Project Type *</label>
+              <select id="projectType" name="projectType" required
+                class="w-full px-4 py-3.5 rounded-xl bg-cream-100 border border-cream-300 text-sm text-obsidian focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold/40 transition-colors">
+                <option value="" disabled selected>Select a service...</option>
+                <option value="Custom Business Website">Custom Business Website</option>
+                <option value="E-Commerce Store">E-Commerce Solutions</option>
+                <option value="Landing Page">High-Converting Landing Page</option>
+                <option value="SEO & Optimization">SEO &amp; Performance Optimization</option>
+                <option value="Maintenance & Support">Ongoing Maintenance &amp; Support</option>
+                <option value="Other">Other / Custom Request</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="message" class="block text-[10px] uppercase tracking-[0.24em] text-obsidian-muted font-medium mb-2">Project Brief *</label>
+              <textarea id="message" name="message" rows="4" required placeholder="Tell us briefly about your brand, goals, and timeline..."
+                class="w-full px-4 py-3.5 rounded-xl bg-cream-100 border border-cream-300 text-sm text-obsidian placeholder:text-obsidian-muted/50 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold/40 transition-colors resize-none"></textarea>
+            </div>
+
+            <button type="submit"
+              class="w-full py-4 rounded-full bg-obsidian text-cream-50 text-xs uppercase tracking-[0.25em] font-medium hover:bg-gold-rich transition-all duration-300 shadow-[0_12px_26px_-10px_rgba(26,26,26,0.3)] hover:shadow-[0_16px_30px_-10px_rgba(184,134,11,0.45)]">
+              Submit Quote Request
+            </button>
+          </form>
+
+          <!-- Elegant Confirmation State -->
+          <div id="quoteConfirmation" class="hidden mt-5 p-5 rounded-xl bg-cream-50 border border-gold/50 text-center">
+            <p class="font-display text-lg text-obsidian tracking-wide">Thank You</p>
+            <p class="text-sm text-obsidian-muted font-light mt-1">
+              Your quote request has been received. Our team at Navnine Tech Solutions will connect with you shortly.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       8. FOOTER
+  ========================== -->
+  <footer class="bg-obsidian text-cream-100 py-14 px-6 border-t border-gold/25">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+      <!-- Emblem & Brand -->
+      <div class="flex flex-col items-center md:items-start gap-2">
+        <div class="flex items-center gap-3">
+          <img src="Navnine (official logo).png" alt="Navnine" class="w-12 h-12 object-contain" />
+          <span class="font-display text-xl tracking-[0.26em] text-cream-50">NAVNINE</span>
+        </div>
+        <p class="font-serif italic text-gold-light text-sm tracking-wide">A New Level of Elegance</p>
+      </div>
+
+      <!-- Quick Links -->
+      <nav class="flex flex-wrap justify-center gap-6 text-[11px] uppercase tracking-[0.22em] text-cream-300/80">
+        <a href="#about" class="hover:text-gold-light transition-colors">About</a>
+        <a href="#services" class="hover:text-gold-light transition-colors">Services</a>
+        <a href="#work" class="hover:text-gold-light transition-colors">Work</a>
+        <a href="#process" class="hover:text-gold-light transition-colors">Process</a>
+        <a href="#quote" class="hover:text-gold-light transition-colors">Quote</a>
+      </nav>
+
+      <!-- Copyright -->
+      <p class="text-[11px] text-cream-300/60 tracking-wide text-center md:text-right">
+        &copy; 2026 Navnine Tech Solutions. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- =========================
+       INTERACTIVITY & ANIMATIONS
+  ========================== -->
+  <script>
+    // 1. Navbar frosted glass transition on scroll
+    const navbar = document.getElementById('navbar');
+    const handleScroll = () => {
+      if (window.scrollY > 40) {
+        navbar.classList.add('nav-scrolled', 'py-3.5');
+        navbar.classList.remove('py-5');
+      } else {
+        navbar.classList.remove('nav-scrolled', 'py-3.5');
+        navbar.classList.add('py-5');
+      }
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    // 2. Mobile hamburger menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    const toggleMenu = () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden', !isHidden);
+      menuIconClose.classList.toggle('hidden', isHidden);
+      menuBtn.setAttribute('aria-expanded', String(!isHidden));
+    };
+
+    menuBtn.addEventListener('click', toggleMenu);
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        if (!mobileMenu.classList.contains('hidden')) toggleMenu();
+      });
+    });
+
+    // 3. Scroll-triggered reveal animations (IntersectionObserver)
+    const revealElements = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+
+      revealElements.forEach(el => observer.observe(el));
+    } else {
+      revealElements.forEach(el => el.classList.add('visible'));
+    }
+
+    // Keep content visible if scrolling or IntersectionObserver is interrupted.
+    window.setTimeout(() => {
+      revealElements.forEach(el => el.classList.add('visible'));
+    }, 1800);
+
+    // 4. Subtle parallax effect on Hero emblem/text on scroll
+    const heroParallax = document.getElementById('heroParallax');
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY;
+      if (scrolled < window.innerHeight && heroParallax) {
+        heroParallax.style.transform = `translateY(${scrolled * 0.12}px)`;
+        heroParallax.style.opacity = String(Math.max(1 - scrolled / 780, 0));
+      }
+    }, { passive: true });
+
+    // 5. Portfolio filter tabs
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+    filterTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        filterTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+
+        const filter = tab.dataset.filter;
+        portfolioItems.forEach(item => {
+          const matches = filter === 'all' || item.dataset.category === filter;
+          item.style.display = matches ? 'block' : 'none';
+        });
+      });
+    });
+
+    // 6. Quote form submission handler (client-side confirmation state)
+    const quoteForm = document.getElementById('quoteForm');
+    const quoteConfirmation = document.getElementById('quoteConfirmation');
+
+    quoteForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(quoteForm);
+      const name = data.get('name');
+      const email = data.get('email');
+      const projectType = data.get('projectType');
+      const message = data.get('message');
+      const subject = `Website enquiry from ${name}`;
+      const body =
+        `Name: ${name}\nEmail: ${email}\nProject type: ${projectType}\n\nProject brief:\n${message}`;
+
+      quoteConfirmation.querySelector('p:last-child').textContent =
+        'Opening your email app to send the quote request.';
+      quoteConfirmation.classList.remove('hidden');
+      quoteConfirmation.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      window.location.href =
+        `mailto:navninetech@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+  </script>
+</body>
+</html>
