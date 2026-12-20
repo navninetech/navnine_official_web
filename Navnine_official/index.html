@@ -1040,54 +1040,21 @@
     quoteForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const data = new FormData(quoteForm);
-      const name = String(data.get('name') || '');
-      const email = String(data.get('email') || '');
-      const projectType = String(data.get('projectType') || '');
-      const message = String(data.get('message') || '');;
+      const name = data.get('name');
+      const email = data.get('email');
+      const projectType = data.get('projectType');
+      const message = data.get('message');
       const subject = `Website enquiry from ${name}`;
       const body =
-        const body =
-    `Name: ${name}\n` +
-    `Email: ${email}\n` +
-    `Project type: ${projectType}\n\n` +
-    `Project brief:\n${message}`;
+        `Name: ${name}\nEmail: ${email}\nProject type: ${projectType}\n\nProject brief:\n${message}`;
 
-  const submitBtn = quoteForm.querySelector('button[type="submit"]');
-  submitBtn.disabled = true;
-
-  try {
-    // Replace YOUR_FORM_ID with your Formspree form ID (or use Web3Forms)
-    const response = await fetch('https://formspree.io/f/YOUR_FORM_ID', {
-      method: 'POST',
-      headers: { Accept: 'application/json' },
-      body: data,
-    });
-
-    if (response.ok) {
       quoteConfirmation.querySelector('p:last-child').textContent =
-        'Your quote request has been sent. Our team at Navnine Tech Solutions will connect with you shortly.';
+        'Opening your email app to send the quote request.';
       quoteConfirmation.classList.remove('hidden');
-      quoteForm.reset();
       quoteConfirmation.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      return;
-    }
-    throw new Error('Form submission failed');
-  } catch {
-    const gmailUrl =
-      `https://mail.google.com/mail/?view=cm&fs=1` +
-      `&to=${encodeURIComponent('navninetech@gmail.com')}` +
-      `&su=${encodeURIComponent(subject)}` +
-      `&body=${encodeURIComponent(body)}`;
-
-    quoteConfirmation.querySelector('p:last-child').textContent =
-      'Opening Gmail in a new tab to send your quote request.';
-    quoteConfirmation.classList.remove('hidden');
-    quoteConfirmation.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    window.open(gmailUrl, '_blank', 'noopener,noreferrer');
-  } finally {
-    submitBtn.disabled = false;
-  }
-});
+      window.location.href =
+        `mailto:navninetech@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
   </script>
 </body>
 </html>
